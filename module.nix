@@ -233,8 +233,6 @@ in
                 echo "$output_name: $dir_file" >> $tmpdir/Makefile
                 echo -e "\tset -- "$dir" "$file" "$dir_file" "$time"; ${escapeMake command}" >> $tmpdir/Makefile
                 ${pkgs.gnumake}/bin/make -f $tmpdir/Makefile $output_name
-                echo "Makefile content"
-                cat $tmpdir/Makefile
                 rm -rf $tmpdir
               ''
             else
