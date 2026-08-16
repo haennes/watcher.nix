@@ -173,6 +173,7 @@ let
             defaults to the one declared at the service level
           '';
           default = cfg.user;
+          defaultText = "cfg.user";
         };
         ifOutputOlder = mkOption {
           type = nullOr str;
