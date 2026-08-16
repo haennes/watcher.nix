@@ -18,7 +18,7 @@
       directories."/tmp/watched" = [
         {
           match.include = ".*\\.typ$";
-          command = "${pkgs.writeShellScript "log-event" "echo $3 >> /tmp/events"}";
+          command = "echo $3 >> /tmp/events";
         }
       ];
     };

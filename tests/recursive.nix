@@ -18,7 +18,7 @@
       user = "root";
       directories."/tmp/watched" = [
         {
-          command = "${pkgs.writeShellScript "log-event" "echo $3 >> /tmp/events"}";
+          command = "echo $3 >> /tmp/events";
         }
       ];
     };

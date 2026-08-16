@@ -223,14 +223,15 @@ in
           cut =
             col:
             ''$(echo -ne "$REPLY" | ${pkgs.gawk}/bin/awk -F "${delim}" -v field=${toString col} '{print $field}') '';
-          commandFmt = "${command} $dir $file $dir_file $time";
+          commandFmt = "( set -- \"$dir\" \"$file\" \"$dir_file\" \"$time\"; ${command} )";
+          escapeMake = replaceStrings [ "$" ] [ "$$" ];
           finalCommand =
             if ifOutputOlder != null then
               ''
                 output_name=$(${ifOutputOlder} $dir $file $dir_file $time)
                 tmpdir=$(mktemp -d)
                 echo "$output_name: $dir_file" >> $tmpdir/Makefile
-                echo -e "\t${command} "$dir" "$file" "$dir_file" "$time"" >> $tmpdir/Makefile
+                echo -e "\tset -- "$dir" "$file" "$dir_file" "$time"; ${escapeMake command}" >> $tmpdir/Makefile
                 ${pkgs.gnumake}/bin/make -f $tmpdir/Makefile $output_name
                 echo "Makefile content"
                 cat $tmpdir/Makefile

@@ -19,7 +19,7 @@
         {
           match.include = ".*\\.typ$";
           ifOutputOlder = "${pkgs.writeShellScript "output-name" "echo $3.out"}";
-          command = "${pkgs.writeShellScript "compile" "cp $3 $3.out"}";
+          command = "cp $3 $3.out";
         }
       ];
     };
