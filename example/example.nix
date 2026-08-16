@@ -2,6 +2,7 @@
   pkgs,
   ...
 }: {
+
   boot.loader.grub.enable = true;
   boot.loader.grub.device = "/dev/sda";
 
@@ -25,7 +26,7 @@
     directories."/home/hannses/tmp" = [
       {
         match.include = ".*\\.typ$";
-        command = "${pkgs.writeShellScript "compile-typst" "${pkgs.typst}/bin/typst c $3"}";
+        command = "${pkgs.typst}/bin/typst c $3";
       }
     ];
     user = "hannses";
