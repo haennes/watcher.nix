@@ -124,6 +124,7 @@ let
         command = mkOption {
           type = str;
           default = innerCfg.command;
+          defaultText = "services.fs-watcher.directories.<name>.command";
           description = ''
             The command to execute on change:
             ${set.description}
