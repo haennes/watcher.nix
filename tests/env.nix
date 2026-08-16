@@ -17,13 +17,7 @@
       user = "root";
       directories."/tmp/watched" = [
         {
-          command = "${pkgs.writeShellScript "log-env" ''
-            echo "dir=$dir" >> /tmp/env
-            echo "file=$file" >> /tmp/env
-            echo "dir_file=$dir_file" >> /tmp/env
-            echo "event=$event" >> /tmp/env
-            echo "time=$time" >> /tmp/env
-          ''}";
+          command = "echo dir=$dir >> /tmp/env; echo file=$file >> /tmp/env; echo dir_file=$dir_file >> /tmp/env; echo event=$event >> /tmp/env; echo time=$time >> /tmp/env";
         }
       ];
     };
