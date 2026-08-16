@@ -25,6 +25,9 @@ watcher, backed by [`inotifywait`](https://github.com/inotify-tools/inotify-tool
       modules = [
         watcher-nix.nixosModules.watcher
         {
+          pkgs,
+          ...
+        }: {
           services.fs-watcher = {
             enable = true;
             user = "alice";
