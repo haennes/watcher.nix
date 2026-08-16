@@ -1,5 +1,5 @@
 {
-  description = "A very basic flake";
+  description = "NixOS module that watches directories and runs commands on file events";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
