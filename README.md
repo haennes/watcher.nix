@@ -31,7 +31,7 @@ watcher, backed by [`inotifywait`](https://github.com/inotify-tools/inotify-tool
             directories."/home/alice/docs" = [
               {
                 match.include = ".*\\.typ$";
-                command = "${pkgs.writeShellScript "compile-typst" "${pkgs.typst}/bin/typst c $3"}";
+                command = "${pkgs.typst}/bin/typst c $3";
               }
             ];
           };
@@ -97,22 +97,23 @@ watcher configurations:
 ## Command invocation
 
 When an event fires, the command is executed from within the watched
-directory and receives the event data as trailing positional arguments:
+directory with the event data available as positional arguments:
 
 - `$1` watched directory
 - `$2` file name
 - `$3` full path of the file
 - `$4` UNIX timestamp
 
-So point `command` at an executable (or shell script) that consumes them.
-For example, a helper that compiles the changed file:
+So a plain string works directly:
 
 ```nix
-command = "${pkgs.writeShellScript "compile-typst" "${pkgs.typst}/bin/typst c $3"}";
+command = "${pkgs.typst}/bin/typst c $3";
 ```
 
 The same values are also exported as environment variables (`dir`, `file`,
-`dir_file`, `event`, `time`) in case the command prefers those.
+`dir_file`, `event`, `time`) in case the command prefers those. A command
+that is just an executable path (no shell code) cannot see the positional
+arguments, so it must use these environment variables.
 
 ## Testing
 
