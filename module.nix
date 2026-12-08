@@ -223,7 +223,7 @@ in
           cut =
             col:
             ''$(echo -ne "$REPLY" | ${pkgs.gawk}/bin/awk -F "${delim}" -v field=${toString col} '{print $field}') '';
-          commandFmt = "( set -- \"$dir\" \"$file\" \"$dir_file\" \"$time\"; ${command} )";
+          commandFmt = "set -- \"$dir\" \"$file\" \"$dir_file\" \"$time\"; ${command}";
           escapeRecipe =
             replaceStrings [
               "\\"
